@@ -1,0 +1,500 @@
+/**
+ * CodeForces Dark Mode Theme
+ * 
+ * This stylesheet auto-inverts CodeForces' light theme to a dark theme.
+ * Key principles:
+ * 1. Light backgrounds (#fff, #f5f5f5) → Dark backgrounds (#1a1a1a, #252525)
+ * 2. Dark text (#000, #333) → Light text (#e0e0e0, #f0f0f0)
+ * 3. Preserve accent colors (links, buttons) - adjust brightness
+ * 4. Use !important to override CodeForces' inline styles
+ */
+
+/* ============================================================
+   AGGRESSIVE UNIVERSAL RULES - Catch everything!
+   ============================================================ */
+
+/* Kill all light backgrounds everywhere */
+* {
+  background-color: inherit !important;
+}
+
+/* Specifically target light backgrounds and convert them */
+*[style*="background-color: #fff"],
+*[style*="background-color: white"],
+*[style*="background-color: #f"],
+*[style*="background: #fff"],
+*[style*="background: white"],
+*[style*="background: #f"] {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+/* Target light text and convert it */
+*[style*="color: #000"],
+*[style*="color: black"],
+*[style*="color: #333"],
+*[style*="color: #444"],
+*[style*="color: #555"] {
+  color: #e0e0e0 !important;
+}
+
+/* Generic fallback: make sure everything with light bg gets dark text */
+body, html, main, article, section, aside, nav, div, span, p, li, td, th, 
+button, input, textarea, select, form, label {
+  color: #e0e0e0 !important;
+}
+
+/* ============================================================
+   TEXT & TYPOGRAPHY
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  color: #f0f0f0 !important;
+}
+
+p, span, div, li, a {
+  color: #e0e0e0 !important;
+}
+
+/* ============================================================
+   CONTAINERS & BOXES
+   ============================================================ */
+
+/* Main content areas */
+.content, .main-content, .mainContentHolder, main, .page-container {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+/* Cards, panels, containers */
+.roundbox, .box, .panel, .card, .container, .sidebar, .left-sidebar, .right-sidebar,
+.side-box, .info-box, .problem-statement, .submission, .contest-info, .standings {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+  border-color: #333 !important;
+}
+
+/* ============================================================
+   AGGRESSIVE TABLE & SAMPLE TEST FIXES
+   ============================================================ */
+
+/* ALL table elements and their nested content */
+table, tbody, thead, tfoot, tr, td, th,
+.table, .sample-tests, .sample-input, .sample-output,
+.test-example, .test-case, .input-box, .output-box,
+.formatted-text, pre, code {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+}
+
+/* Deep nested divs/spans inside tables - catch everything */
+table * , tbody *, thead *, tr *, td *, th *,
+.sample-tests *, .sample-input *, .sample-output *,
+pre *, code * {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+}
+
+/* Input/Output display areas */
+.input, .output, .example-input, .example-output,
+.input-section, .output-section {
+  background-color: #0d0d0d !important;
+  color: #00ff00 !important;
+  border: 1px solid #444 !important;
+  padding: 10px !important;
+  border-radius: 4px !important;
+}
+
+/* Pre-formatted text in test cases */
+pre {
+  background-color: #0d0d0d !important;
+  color: #00ff00 !important;
+  border: 1px solid #333 !important;
+  padding: 12px !important;
+  border-radius: 4px !important;
+  overflow-x: auto !important;
+}
+
+pre * {
+  background-color: transparent !important;
+  color: #00ff00 !important;
+}
+
+/* Code blocks */
+code, .code {
+  background-color: #0d0d0d !important;
+  color: #00ff00 !important;
+}
+
+code * {
+  background-color: transparent !important;
+  color: #00ff00 !important;
+}
+
+/* ============================================================
+   LINKS
+   ============================================================ */
+
+a, a:link {
+  color: #4a9eff !important;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #7c5fbf !important;
+}
+
+a:hover, a:active {
+  color: #6ab3ff !important;
+  text-decoration: underline;
+}
+
+/* ============================================================
+   BUTTONS & INPUTS
+   ============================================================ */
+
+button, input[type="button"], input[type="submit"], .btn, a.button, 
+.fancy-button, .submit-button {
+  background-color: #2d3748 !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+  border: 1px solid #444 !important;
+}
+
+button:hover, input[type="button"]:hover, input[type="submit"]:hover, 
+.btn:hover, a.button:hover, .fancy-button:hover, .submit-button:hover {
+  background-color: #374151 !important;
+  color: #fff !important;
+  border-color: #555 !important;
+}
+
+button:active, button.active, input[type="button"]:active, input[type="submit"]:active,
+.btn:active, .btn.active, .fancy-button:active, .submit-button:active {
+  background-color: #4a9eff !important;
+  color: #fff !important;
+  border-color: #4a9eff !important;
+}
+
+button:focus, input:focus, textarea:focus, select:focus {
+  outline: none !important;
+}
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+
+input, textarea, select, input[type="text"], input[type="password"], 
+input[type="email"], input[type="search"], input[type="number"] {
+  background-color: #2d2d2d !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+  border: 1px solid #444 !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  background-color: #353535 !important;
+  color: #fff !important;
+  border-color: #4a9eff !important;
+}
+
+::placeholder {
+  color: #888 !important;
+}
+
+::-webkit-input-placeholder {
+  color: #888 !important;
+}
+
+:-moz-placeholder {
+  color: #888 !important;
+}
+
+:-ms-input-placeholder {
+  color: #888 !important;
+}
+
+/* ============================================================
+   CODE & MONOSPACE - AGGRESSIVE
+   ============================================================ */
+
+code, pre, .code, .codeblock, tt, .source, .program-source,
+.prettyprint, .highlight, .hljs {
+  background-color: #0d0d0d !important;
+  color: #00ff00 !important;
+  border-color: #333 !important;
+}
+
+pre {
+  border: 1px solid #333 !important;
+  padding: 12px !important;
+  border-radius: 4px !important;
+}
+
+/* Kill any nested elements inside pre/code */
+pre *, code *, .code *, .codeblock * {
+  background-color: transparent !important;
+  color: #00ff00 !important;
+  border: none !important;
+}
+
+/* Code syntax highlighting */
+.string {
+  color: #7ec699 !important;
+}
+
+.number {
+  color: #ffa500 !important;
+}
+
+.keyword {
+  color: #4a9eff !important;
+}
+
+.comment {
+  color: #888 !important;
+}
+
+.operator {
+  color: #ff7f50 !important;
+}
+
+/* ============================================================
+   BORDERS & SEPARATORS
+   ============================================================ */
+
+hr, .divider, .separator {
+  border-color: #333 !important;
+  background-color: #333 !important;
+}
+
+/* ============================================================
+   BLOCKQUOTES
+   ============================================================ */
+
+blockquote {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+  border-left: 4px solid #4a9eff !important;
+  padding: 12px !important;
+  margin: 8px 0 !important;
+}
+
+/* ============================================================
+   TAGS, BADGES, LABELS
+   ============================================================ */
+
+.tag, .badge, .label, .label-default, .label-primary, .label-success,
+.label-info, .label-warning, .label-danger {
+  background-color: #2d3748 !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+}
+
+/* ============================================================
+   ALERTS & NOTICES
+   ============================================================ */
+
+.alert, .notice, .alert-info, .alert-warning, .alert-danger, .alert-success,
+.error, .success, .info, .warning {
+  background-color: #2d3748 !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+}
+
+/* ============================================================
+   NAVIGATION & HEADER
+   ============================================================ */
+
+nav, .navbar, .menu, .header, .navigation {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+  border-color: #333 !important;
+}
+
+.nav-link, .menu-item {
+  color: #e0e0e0 !important;
+}
+
+.nav-link:hover, .nav-link.active, .menu-item:hover, .menu-item.active {
+  color: #4a9eff !important;
+}
+
+/* ============================================================
+   MODALS & DIALOGS
+   ============================================================ */
+
+.modal, .dialog, .popup, .modal-content {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+}
+
+.modal-header {
+  background-color: #1a1a1a !important;
+  border-color: #333 !important;
+}
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+.modal-footer {
+  border-color: #333 !important;
+}
+
+/* ============================================================
+   SCROLLBARS (Webkit browsers like Chrome, Edge, Safari)
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+
+::selection {
+  background-color: #4a9eff !important;
+  color: #fff !important;
+}
+
+::-moz-selection {
+  background-color: #4a9eff !important;
+  color: #fff !important;
+}
+
+/* ============================================================
+   IMAGES (Optional opacity adjustment)
+   ============================================================ */
+
+img {
+  opacity: 0.95;
+  filter: brightness(0.95);
+}
+
+img:hover {
+  opacity: 1;
+  filter: brightness(1);
+}
+
+/* ============================================================
+   CODEFORCES SPECIFIC ELEMENTS
+   ============================================================ */
+
+/* User handle colors (maintain distinctiveness) */
+.user-white, .user-red, .user-blue, .user-green, .user-gray, .user-orange {
+  background-color: rgba(74, 158, 255, 0.1) !important;
+  color: #4a9eff !important;
+}
+
+.user-white { color: #e0e0e0 !important; }
+.user-red { color: #ff6b6b !important; }
+.user-blue { color: #4a9eff !important; }
+.user-green { color: #51cf66 !important; }
+.user-gray { color: #888 !important; }
+.user-orange { color: #ffa500 !important; }
+
+/* Rating badges */
+.rating-0 { color: #888 !important; }
+.rating-1, .rating-2 { color: #51cf66 !important; }
+.rating-3 { color: #4a9eff !important; }
+.rating-4, .rating-5 { color: #ff7c7c !important; }
+
+/* Contest tables & standings */
+.standings, .contest-table, .submissions-table {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+}
+
+/* Problem statement */
+.problem-statement {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+}
+
+.sample-tests {
+  background-color: #1f1f1f !important;
+}
+
+.input, .output {
+  background-color: #0d0d0d !important;
+  color: #00ff00 !important;
+  border: 1px solid #333 !important;
+  padding: 8px !important;
+  border-radius: 4px !important;
+}
+
+/* ============================================================
+   DISABLE UNWANTED SHADOWS & EFFECTS
+   ============================================================ */
+
+* {
+  text-shadow: none !important;
+}
+
+/* ============================================================
+   GENERAL SAFETY RULES - CATCH EVERYTHING
+   ============================================================ */
+
+/* Ensure text is always readable */
+body, html {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+/* Fallback for any light backgrounds we might have missed */
+[style*="background-color: #fff"],
+[style*="background-color: white"],
+[style*="background-color: #f5f5f5"],
+[style*="background-color: #fafafa"],
+[style*="background-color: #f0f0f0"],
+[style*="background: #fff"],
+[style*="background: white"],
+[style*="background: #f5f5f5"],
+[style*="background: #fafafa"],
+[style*="background: #f0f0f0"] {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+/* Fallback for any dark text on light background patterns */
+[style*="color: #000"],
+[style*="color: black"],
+[style*="color: #333"],
+[style*="color: #222"] {
+  color: #e0e0e0 !important;
+}
+
+/* Extra aggressive: target elements with bgcolor attribute (old HTML) */
+[bgcolor="#fff"],
+[bgcolor="white"],
+[bgcolor="#f5f5f5"],
+[bgcolor="lightyellow"],
+[bgcolor="lightgray"] {
+  background-color: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+/* Catch inline divs with borders/backgrounds in various shades */
+div[style*="background"],
+span[style*="background"],
+p[style*="background"],
+li[style*="background"] {
+  background-color: #252525 !important;
+  color: #e0e0e0 !important;
+}

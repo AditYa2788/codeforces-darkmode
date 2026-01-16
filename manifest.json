@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "CodeForces Dark Mode",
+  "version": "1.0.0",
+  "description": "Toggle dark mode on CodeForces with a single click",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://codeforces.com/*", "*://codeforces.ru/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dark-mode.css"],
+      "matches": ["*://codeforces.com/*", "*://codeforces.ru/*"]
+    }
+  ]
+}
+
